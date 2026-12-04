@@ -389,6 +389,7 @@
           <button class="tab-btn" id="tabFinancesBtn">💰 Finances & Settlements (<span
               id="financeCountBadge">27</span>)</button>
           <button class="tab-btn" id="tabAnnouncementsBtn">📣 Event Announcements</button>
+          <button class="tab-btn" id="tabStudentFormsBtn">📝 Student Forms</button>
         </div>
 
         <!-- TAB 1: Applications Pipeline -->
@@ -613,6 +614,42 @@
             </div>
             <div id="announcementAdminList" class="announcement-admin-list"></div>
           </div>
+        </div>
+
+        <div class="tab-content" id="studentFormsTab" hidden>
+          <section class="dashboard-list student-form-builder">
+            <div class="list-heading">
+              <div>
+                <h3>Create a student form</h3>
+                <p class="import-note">Students answer one question at a time using a shareable NextRound link.</p>
+              </div>
+            </div>
+            <form id="studentFormBuilder" class="expanded-form">
+              <label>Form title
+                <input id="studentFormTitle" type="text" maxlength="160" placeholder="e.g. Candidate screening" required>
+              </label>
+              <label>Introduction (optional)
+                <textarea id="studentFormDescription" rows="2" maxlength="1000" placeholder="Tell students what to expect"></textarea>
+              </label>
+              <div id="studentFormQuestions" class="student-form-question-list"></div>
+              <div class="student-form-builder-actions">
+                <button type="button" class="button button-outline btn-sm" id="addStudentFormQuestion">+ Add question</button>
+                <button type="submit" class="button button-dark btn-sm" id="saveStudentFormBtn">Create form &amp; share link</button>
+              </div>
+            </form>
+          </section>
+          <section class="dashboard-list student-forms-admin">
+            <div class="list-heading">
+              <div>
+                <h3>Your forms</h3>
+                <p class="import-note">Published links are ready to share. Close a form to stop new responses.</p>
+              </div>
+            </div>
+            <div id="studentFormsAdminList" class="student-forms-admin-list">
+              <p class="empty-state">Loading forms…</p>
+            </div>
+            <div id="studentFormResponses" class="student-form-responses" aria-live="polite" hidden></div>
+          </section>
         </div>
       </div>
     </div>

@@ -49,6 +49,8 @@ let remoteSchedules = [];
 let pendingResumeUpload = null;
 let remoteAnnouncements = null;
 let remoteSiteNotices = null;
+let remoteStudentForms = [];
+let activeStudentFormResponsesId = null;
 let applicationPage = 1;
 let activeApplicationFilter = 'All';
 const applicationsPerPage = 10;
@@ -176,6 +178,10 @@ function getAdminGlobalSearchEntries(scopeTabId) {
     addRecords(getSiteNotices(), 'Homepage notice', 'tabAnnouncementsBtn',
       item => item.message,
       item => item.active ? 'Active homepage notice' : 'Inactive homepage notice');
+  } else if (scopeTabId === 'tabStudentFormsBtn') {
+    addRecords(remoteStudentForms, 'Student form', 'tabStudentFormsBtn',
+      item => item.title,
+      item => `${item.is_open ? 'Open' : 'Closed'} · ${item.questions?.length || 0} questions`);
   }
   if (scopeTabId === 'tabAnnouncementsBtn' && applicationAvailability) {
     addRecords([applicationAvailability], 'Application availability', 'tabAnnouncementsBtn',
@@ -194,7 +200,8 @@ function renderAdminGlobalSearch(query) {
     tabApplicationsBtn: ['applications', 'Search applications…'],
     tabSchedulesBtn: ['scheduled interviews', 'Search scheduled interviews…'],
     tabFinancesBtn: ['finance records', 'Search finance records…'],
-    tabAnnouncementsBtn: ['announcements and notices', 'Search announcements and notices…']
+    tabAnnouncementsBtn: ['announcements and notices', 'Search announcements and notices…'],
+    tabStudentFormsBtn: ['student forms', 'Search student forms…']
   };
   const [sectionLabel, placeholder] = sectionLabels[activeTabId] || sectionLabels.tabApplicationsBtn;
   const searchInput = $('#adminGlobalSearchInput');
@@ -981,11 +988,272 @@ async function loadSupabaseData() {
       renderSiteNoticeAdminList();
     }
     render();
+    if (adminAuthorized) await loadStudentForms();
   } catch (error) {
     captureClientError('dashboard-load', error);
     showToast(`Dashboard load failed: ${error.message || 'Check Supabase configuration and policies.'}`, 'error', 7000);
   }
 }
+
+function generateStudentFormQuestionId() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  return `question-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
+function renderStudentFormQuestions(questions) {
+    const container = $('#studentFormQuestions');
+    if (!container) return;
+    const types = [
+      ['short_text', 'Short answer'],
+      ['long_text', 'Long answer'],
+      ['single_choice', 'Choose one'],
+      ['multiple_choice', 'Choose all that apply']
+    ];
+    const questionMarkup = (question = {}) => `
+      <fieldset class="student-form-question" data-student-form-question>
+        <legend>Question</legend>
+        <label>Prompt
+          <input type="text" data-question-label maxlength="300" required value="${escapeHtml(question.label || '')}" placeholder="Write a question">
+        </label>
+        <div class="student-form-question-settings">
+          <label>Answer type
+            <select data-question-type>${types.map(([value, label]) => `<option value="${value}"${question.type === value ? ' selected' : ''}>${label}</option>`).join('')}</select>
+          </label>
+          <label class="student-form-required"><input type="checkbox" data-question-required${question.required === false ? '' : ' checked'}> Required</label>
+          <button type="button" class="button button-outline btn-sm" data-remove-question>Remove</button>
+        </div>
+        <label data-question-options-field${question.type === 'single_choice' || question.type === 'multiple_choice' ? '' : ' hidden'}>Choices (one per line)
+          <textarea data-question-options rows="3" maxlength="1000" placeholder="Choice 1&#10;Choice 2">${escapeHtml((question.options || []).join('\n'))}</textarea>
+        </label>
+      </fieldset>`;
+    container.innerHTML = (questions?.length ? questions : [{}]).map(questionMarkup).join('');
+  }
+
+function renderStudentFormsAdminList() {
+    const list = $('#studentFormsAdminList');
+    if (!list) return;
+    if (!supabaseEnabled) {
+      list.innerHTML = '<p class="empty-state">Connect Supabase and run the student forms migration to create shareable forms.</p>';
+      return;
+    }
+    if (!remoteStudentForms.length) {
+      list.innerHTML = '<p class="empty-state">No student forms yet. Create one above to get a shareable link.</p>';
+      return;
+    }
+    list.innerHTML = remoteStudentForms.map(form => {
+      const shareUrl = new URL(`student-form.html?id=${encodeURIComponent(form.id)}`, window.location.href).href;
+      return `<article class="student-form-admin-row">
+        <div class="student-form-admin-copy">
+          <strong>${escapeHtml(form.title)}</strong>
+          <span>${Number(form.questions?.length || 0)} question${form.questions?.length === 1 ? '' : 's'} · ${form.is_open ? 'Accepting responses' : 'Closed'}</span>
+          <a href="${escapeHtml(shareUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(shareUrl)}</a>
+        </div>
+        <div class="student-form-admin-actions">
+          <button type="button" data-student-form-action="copy" data-form-id="${escapeHtml(form.id)}">Copy link</button>
+          <button type="button" data-student-form-action="responses" data-form-id="${escapeHtml(form.id)}">${activeStudentFormResponsesId === form.id ? 'Hide responses' : 'View responses'}</button>
+          <button type="button" data-student-form-action="toggle" data-form-id="${escapeHtml(form.id)}">${form.is_open ? 'Close form' : 'Reopen form'}</button>
+          <button type="button" class="delete-btn" data-student-form-action="delete" data-form-id="${escapeHtml(form.id)}">Delete</button>
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+async function loadStudentForms() {
+    const list = $('#studentFormsAdminList');
+    if (!list || !adminAuthorized) return;
+    if (!supabaseEnabled) {
+      renderStudentFormsAdminList();
+      return;
+    }
+    try {
+      remoteStudentForms = await supabaseRequest('student_forms?select=id,title,description,questions,is_open,created_at&order=created_at.desc') || [];
+      renderStudentFormsAdminList();
+    } catch (error) {
+      captureClientError('student-forms-load', error);
+      list.innerHTML = '<p class="empty-state">Could not load student forms. Run the student forms SQL migration and check Supabase policies.</p>';
+      showToast(`Student forms could not be loaded: ${error.message || 'Check the migration and Supabase policies.'}`, 'error', 7000);
+    }
+}
+
+renderStudentFormQuestions();
+
+$('#addStudentFormQuestion')?.addEventListener('click', () => {
+  if (document.querySelectorAll('[data-student-form-question]').length >= 30) {
+    showToast('Forms can contain up to 30 questions.', 'warning');
+    return;
+  }
+    const currentQuestions = [...document.querySelectorAll('[data-student-form-question]')].map(row => ({
+      label: row.querySelector('[data-question-label]').value,
+      type: row.querySelector('[data-question-type]').value,
+      required: row.querySelector('[data-question-required]').checked,
+      options: row.querySelector('[data-question-options]').value.split('\n').map(option => option.trim()).filter(Boolean)
+    }));
+    currentQuestions.push({});
+    renderStudentFormQuestions(currentQuestions);
+});
+
+$('#studentFormQuestions')?.addEventListener('change', event => {
+    if (!event.target.matches('[data-question-type]')) return;
+    const options = event.target.closest('[data-student-form-question]').querySelector('[data-question-options-field]');
+    options.hidden = !['single_choice', 'multiple_choice'].includes(event.target.value);
+});
+
+$('#studentFormQuestions')?.addEventListener('click', event => {
+    if (!event.target.matches('[data-remove-question]')) return;
+    const rows = [...document.querySelectorAll('[data-student-form-question]')];
+    if (rows.length === 1) {
+      showToast('A form needs at least one question.', 'warning');
+      return;
+    }
+    event.target.closest('[data-student-form-question]').remove();
+});
+
+$('#studentFormBuilder')?.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!adminAuthorized) {
+      showToast('Sign in as an authorized admin to create student forms.', 'warning');
+      return;
+    }
+    if (!supabaseEnabled) {
+      showToast('Student forms require the Supabase setup and migration.', 'error', 7000);
+      return;
+    }
+    const questions = [...document.querySelectorAll('[data-student-form-question]')].map(row => ({
+      id: generateStudentFormQuestionId(),
+      label: row.querySelector('[data-question-label]').value.trim(),
+      type: row.querySelector('[data-question-type]').value,
+      required: row.querySelector('[data-question-required]').checked,
+      options: row.querySelector('[data-question-options]').value.split('\n').map(option => option.trim()).filter(Boolean)
+    }));
+    if (!questions.length || questions.some(question => !question.label)) {
+      showToast('Add a prompt for every question before creating the form.', 'warning');
+      return;
+    }
+    if (questions.some(question => ['single_choice', 'multiple_choice'].includes(question.type)
+      && (question.options.length < 2 || new Set(question.options).size !== question.options.length))) {
+      showToast('Choice questions need at least two unique options.', 'warning');
+      return;
+    }
+    const submitButton = $('#saveStudentFormBtn');
+    submitButton.disabled = true;
+    try {
+      const created = await supabaseRequest('student_forms', {
+        method: 'POST',
+        headers: { Prefer: 'return=representation' },
+        body: JSON.stringify({
+          title: $('#studentFormTitle').value.trim(),
+          description: $('#studentFormDescription').value.trim(),
+          questions,
+          is_open: true
+        })
+      });
+      const form = created?.[0];
+      if (!form?.id) throw new Error('The form was saved but Supabase did not return its share link ID.');
+      $('#studentFormBuilder').reset();
+      renderStudentFormQuestions();
+      await loadStudentForms();
+      const shareUrl = new URL(`student-form.html?id=${encodeURIComponent(form.id)}`, window.location.href).href;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('Form created and share link copied to clipboard.', 'success', 5000);
+      } catch (clipboardError) {
+        showToast(`Form created. Share this link: ${shareUrl}`, 'success', 8000);
+      }
+    } catch (error) {
+      captureClientError('student-form-create', error);
+      showToast(`Unable to create the form: ${error.message || 'Check the student forms migration and policies.'}`, 'error', 8000);
+    } finally {
+      submitButton.disabled = false;
+    }
+});
+
+$('#studentFormsAdminList')?.addEventListener('click', async event => {
+    const button = event.target.closest('[data-student-form-action]');
+    if (!button || !adminAuthorized) return;
+    const form = remoteStudentForms.find(item => item.id === button.dataset.formId);
+    if (!form) return;
+    const action = button.dataset.studentFormAction;
+    if (action === 'copy') {
+      const shareUrl = new URL(`student-form.html?id=${encodeURIComponent(form.id)}`, window.location.href).href;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('Share link copied.', 'success');
+      } catch (error) {
+        showToast(`Copy this share link: ${shareUrl}`, 'info', 8000);
+      }
+      return;
+    }
+    if (action === 'toggle') {
+      try {
+        const isOpen = !form.is_open;
+        await supabaseRequest(`student_forms?id=eq.${encodeURIComponent(form.id)}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ is_open: isOpen })
+        });
+        form.is_open = isOpen;
+        renderStudentFormsAdminList();
+      } catch (error) {
+        showToast(`Unable to update the form: ${error.message || 'Check Supabase policies.'}`, 'error');
+      }
+      return;
+    }
+    if (action === 'delete') {
+      if (!confirm(`Delete "${form.title}" and all of its responses?`)) return;
+      try {
+        await supabaseRequest(`student_forms?id=eq.${encodeURIComponent(form.id)}`, { method: 'DELETE' });
+        remoteStudentForms = remoteStudentForms.filter(item => item.id !== form.id);
+        if (activeStudentFormResponsesId === form.id) {
+          activeStudentFormResponsesId = null;
+          $('#studentFormResponses').hidden = true;
+          $('#studentFormResponses').replaceChildren();
+        }
+        renderStudentFormsAdminList();
+        showToast('Form and responses deleted.', 'success');
+      } catch (error) {
+        showToast(`Unable to delete the form: ${error.message || 'Check Supabase policies.'}`, 'error');
+      }
+      return;
+    }
+    if (action === 'responses') {
+      const responsePanel = $('#studentFormResponses');
+      if (activeStudentFormResponsesId === form.id && !responsePanel.hidden) {
+        activeStudentFormResponsesId = null;
+        responsePanel.hidden = true;
+        renderStudentFormsAdminList();
+        return;
+      }
+      activeStudentFormResponsesId = form.id;
+      responsePanel.hidden = false;
+      responsePanel.innerHTML = `<div class="student-form-responses-heading"><h4>Responses to ${escapeHtml(form.title)}</h4><button type="button" class="button button-outline btn-sm" data-close-student-form-responses aria-label="Close responses">Close</button></div><p class="import-note">Loading responses…</p>`;
+      renderStudentFormsAdminList();
+      try {
+        const responses = await supabaseRequest(`student_form_responses?select=id,answers,created_at&form_id=eq.${encodeURIComponent(form.id)}&order=created_at.desc`);
+        if (activeStudentFormResponsesId !== form.id) return;
+        if (!responses?.length) {
+          responsePanel.innerHTML = `<div class="student-form-responses-heading"><h4>Responses to ${escapeHtml(form.title)}</h4><button type="button" class="button button-outline btn-sm" data-close-student-form-responses aria-label="Close responses">Close</button></div><p class="empty-state">No responses yet.</p>`;
+          return;
+        }
+        responsePanel.innerHTML = `<div class="student-form-responses-heading"><h4>Responses to ${escapeHtml(form.title)} (${responses.length})</h4><button type="button" class="button button-outline btn-sm" data-close-student-form-responses aria-label="Close responses">Close</button></div>${responses.map((response, index) => `
+          <article class="student-form-response">
+            <strong>Response ${responses.length - index}</strong>
+            <small>${escapeHtml(formatDateDDMMYYYY(response.created_at))}</small>
+            <dl>${form.questions.map(question => `<div><dt>${escapeHtml(question.label)}</dt><dd>${escapeHtml(Array.isArray(response.answers?.[question.id]) ? response.answers[question.id].join(', ') : response.answers?.[question.id] || '—')}</dd></div>`).join('')}</dl>
+          </article>`).join('')}`;
+      } catch (error) {
+        if (activeStudentFormResponsesId === form.id) {
+          responsePanel.innerHTML = `<div class="student-form-responses-heading"><h4>Responses to ${escapeHtml(form.title)}</h4><button type="button" class="button button-outline btn-sm" data-close-student-form-responses aria-label="Close responses">Close</button></div><p class="empty-state">Responses could not be loaded. Check the student forms migration and policies.</p>`;
+        }
+        showToast(`Responses could not be loaded: ${error.message || 'Check Supabase policies.'}`, 'error', 7000);
+      }
+    }
+});
+
+$('#studentFormResponses')?.addEventListener('click', event => {
+  if (!event.target.closest('[data-close-student-form-responses]')) return;
+  activeStudentFormResponsesId = null;
+  $('#studentFormResponses').hidden = true;
+  renderStudentFormsAdminList();
+});
 
 const FINANCE_KEY = 'nextroundFinances';
 
@@ -2503,10 +2771,12 @@ $('#tabFinancesBtn')?.addEventListener('click', () => {
   $('#tabSchedulesBtn').classList.remove('active');
   $('#tabApplicationsBtn').classList.remove('active');
   $('#tabAnnouncementsBtn').classList.remove('active');
+  $('#tabStudentFormsBtn').classList.remove('active');
   $('#financesTab').hidden = false;
   $('#schedulesTab').hidden = true;
   $('#applicationsTab').hidden = true;
   $('#announcementsTab').hidden = true;
+  $('#studentFormsTab').hidden = true;
 });
 
 $('#tabSchedulesBtn')?.addEventListener('click', () => {
@@ -2514,10 +2784,12 @@ $('#tabSchedulesBtn')?.addEventListener('click', () => {
   $('#tabApplicationsBtn').classList.remove('active');
   $('#tabFinancesBtn').classList.remove('active');
   $('#tabAnnouncementsBtn').classList.remove('active');
+  $('#tabStudentFormsBtn').classList.remove('active');
   $('#schedulesTab').hidden = false;
   $('#applicationsTab').hidden = true;
   $('#financesTab').hidden = true;
   $('#announcementsTab').hidden = true;
+  $('#studentFormsTab').hidden = true;
   renderSchedules();
 });
 
@@ -2526,10 +2798,12 @@ $('#tabApplicationsBtn')?.addEventListener('click', () => {
   $('#tabSchedulesBtn').classList.remove('active');
   $('#tabFinancesBtn').classList.remove('active');
   $('#tabAnnouncementsBtn').classList.remove('active');
+  $('#tabStudentFormsBtn').classList.remove('active');
   $('#schedulesTab').hidden = true;
   $('#financesTab').hidden = true;
   $('#applicationsTab').hidden = false;
   $('#announcementsTab').hidden = true;
+  $('#studentFormsTab').hidden = true;
   renderApplications();
 });
 
@@ -2538,11 +2812,27 @@ $('#tabAnnouncementsBtn')?.addEventListener('click', () => {
   $('#tabApplicationsBtn').classList.remove('active');
   $('#tabSchedulesBtn').classList.remove('active');
   $('#tabFinancesBtn').classList.remove('active');
+  $('#tabStudentFormsBtn').classList.remove('active');
   $('#applicationsTab').hidden = true;
   $('#schedulesTab').hidden = true;
   $('#financesTab').hidden = true;
   $('#announcementsTab').hidden = false;
+  $('#studentFormsTab').hidden = true;
   renderAnnouncementAdminList();
+});
+
+$('#tabStudentFormsBtn')?.addEventListener('click', () => {
+  $('#tabStudentFormsBtn').classList.add('active');
+  $('#tabApplicationsBtn').classList.remove('active');
+  $('#tabSchedulesBtn').classList.remove('active');
+  $('#tabFinancesBtn').classList.remove('active');
+  $('#tabAnnouncementsBtn').classList.remove('active');
+  $('#applicationsTab').hidden = true;
+  $('#schedulesTab').hidden = true;
+  $('#financesTab').hidden = true;
+  $('#announcementsTab').hidden = true;
+  $('#studentFormsTab').hidden = false;
+  loadStudentForms();
 });
 
 // ==========================================================
@@ -2924,7 +3214,8 @@ $('#adminGlobalSearchResults')?.addEventListener('click', event => {
     tabApplicationsBtn: 'applicationsTab',
     tabSchedulesBtn: 'schedulesTab',
     tabFinancesBtn: 'financesTab',
-    tabAnnouncementsBtn: 'announcementsTab'
+    tabAnnouncementsBtn: 'announcementsTab',
+    tabStudentFormsBtn: 'studentFormsTab'
   };
   document.getElementById(sectionIds[button.dataset.adminSearchTab])?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });

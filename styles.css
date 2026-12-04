@@ -916,6 +916,297 @@ em {
   border-top: 1px solid var(--line);
 }
 
+.student-form-builder {
+  margin-bottom: 32px;
+}
+
+.student-form-question-list,
+.student-forms-admin-list {
+  display: grid;
+  gap: 14px;
+}
+
+.student-form-question {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+}
+
+.student-form-question legend {
+  padding: 0 6px;
+  font: 500 10px "DM Mono", monospace;
+  text-transform: uppercase;
+}
+
+.student-form-question > label,
+.student-form-question-settings > label {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.student-form-question > label[hidden],
+.student-form-navigation > [hidden] {
+  display: none;
+}
+
+.student-form-question input:not([type="checkbox"]),
+.student-form-question textarea,
+.student-form-question select,
+.student-form-builder input,
+.student-form-builder textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.student-form-question-settings,
+.student-form-builder-actions,
+.student-form-admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.student-form-builder .student-form-builder-actions .button-dark {
+  border: 1px solid transparent;
+  background: var(--button-dark-bg);
+  color: var(--button-dark-fg);
+  font: 600 11px "DM Mono", monospace;
+  text-decoration: none;
+}
+
+.student-form-builder .student-form-builder-actions .button-dark:hover {
+  background: #2a3834;
+}
+
+.student-form-question-settings > label {
+  min-width: 180px;
+  flex: 1;
+}
+
+.student-form-question-settings .student-form-required {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: auto;
+  flex: 0 0 auto;
+}
+
+.student-form-required input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.student-form-admin-row,
+.student-form-response {
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.student-form-admin-copy {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.student-form-admin-copy span,
+.student-form-admin-copy a,
+.student-form-response small {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.student-form-admin-actions button {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: 500 10px "DM Mono", monospace;
+}
+
+.student-form-admin-actions .delete-btn {
+  color: #a33b2d;
+}
+
+.student-form-responses {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.student-form-responses[hidden] {
+  display: none;
+}
+
+.student-form-responses-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.student-form-responses h4 {
+  margin: 0;
+}
+
+.student-form-response > small {
+  display: block;
+  margin-top: 4px;
+}
+
+.student-form-response dl {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+.student-form-response dl > div {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.student-form-response dt {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.student-form-response dd {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.student-form-page {
+  min-height: 100vh;
+}
+
+.student-form-header {
+  padding: 20px max(24px, calc((100vw - 1120px) / 2));
+  border-bottom: 1px solid var(--line);
+}
+
+.student-form-main {
+  width: min(760px, calc(100% - 32px));
+  margin: 50px auto;
+}
+
+.student-form-card {
+  padding: clamp(24px, 6vw, 52px);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.student-form-card h1 {
+  margin: 0;
+  font: 700 clamp(32px, 6vw, 48px)/1.1 "Playfair Display", serif;
+  overflow-wrap: anywhere;
+}
+
+.student-form-intro {
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+.student-form-status {
+  margin: 16px 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.student-form-status[hidden] {
+  display: none;
+}
+
+.student-form-status.is-error {
+  color: #a33b2d;
+}
+
+.student-form-progress {
+  display: grid;
+  gap: 8px;
+  margin: 30px 0 24px;
+  color: var(--muted);
+  font: 500 10px "DM Mono", monospace;
+  text-transform: uppercase;
+}
+
+.student-form-progress-track {
+  height: 4px;
+  background: var(--cream);
+}
+
+.student-form-progress-track span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width .2s ease;
+}
+
+.student-form-current-question {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.student-form-current-question legend {
+  width: 100%;
+  margin-bottom: 8px;
+  font-size: clamp(18px, 4vw, 23px);
+  font-weight: 700;
+}
+
+.student-form-current-question > input,
+.student-form-current-question > textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+.student-form-choice-list {
+  display: grid;
+  gap: 9px;
+}
+
+.student-form-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.student-form-choice input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+}
+
+.student-form-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 26px;
+}
+
 .admin-global-search {
   margin: 22px 0;
   position: relative;
