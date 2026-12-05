@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 
 <body>
@@ -19,8 +19,13 @@
       class="dot"></span> <span>1:1 GUIDANCE</span>
   </div>
   <div class="site-notice-bar" id="siteNoticeBar" aria-live="polite" hidden>
-    <span class="site-notice-label">Notice</span>
-    <span class="site-notice-viewport"><span id="siteNoticeText"></span></span>
+    <span class="site-notice-label" aria-hidden="true">NextRound</span>
+    <span class="site-notice-viewport">
+      <span class="site-notice-track" id="siteNoticeTrack">
+        <span id="siteNoticeText"></span>
+        <span id="siteNoticeTextDuplicate" aria-hidden="true"></span>
+      </span>
+    </span>
   </div>
 
   <section id="liveAnnouncements" class="live-announcements" aria-live="polite"></section>
@@ -583,19 +588,19 @@
           <div class="site-notice-admin-panel">
             <div class="list-heading">
               <div>
-                <h3>Homepage notice</h3>
-                <p class="import-note">Manage current and past messages shown at the top of the student website.</p>
+                <h3>Homepage updates</h3>
+                <p class="import-note">Share general information, reminders, or other updates at the top of the student website.</p>
               </div>
-              <button type="button" class="button button-dark btn-sm" id="newSiteNoticeBtn">+ Add notice</button>
+              <button type="button" class="button button-dark btn-sm" id="newSiteNoticeBtn">+ Add update</button>
             </div>
             <form id="siteNoticeForm" class="site-notice-form" hidden>
               <input type="hidden" id="siteNoticeRecordId">
               <label for="siteNoticeMessage">Message
                 <textarea id="siteNoticeMessage" rows="3" maxlength="500" placeholder="Enter an update for students" required></textarea>
               </label>
-              <label class="site-notice-toggle"><input type="checkbox" id="siteNoticeActive"> Show this notice on the website</label>
+              <label class="site-notice-toggle"><input type="checkbox" id="siteNoticeActive"> Show this update on the website</label>
               <div class="site-notice-form-actions">
-                <button class="button button-dark btn-sm" id="siteNoticeSubmitBtn" type="submit">Save notice</button>
+                <button class="button button-dark btn-sm" id="siteNoticeSubmitBtn" type="submit">Save update</button>
                 <button class="button button-outline btn-sm" id="cancelSiteNoticeEdit" type="button">Cancel</button>
               </div>
             </form>
@@ -815,7 +820,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="finance-data.js"></script>
   <script src="supabase-config.js?v=2"></script>
-  <script src="app.js?v=39"></script>
+  <script src="app.js?v=40"></script>
 </body>
 
 </html>

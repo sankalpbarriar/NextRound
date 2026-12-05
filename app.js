@@ -175,7 +175,7 @@ function getAdminGlobalSearchEntries(scopeTabId) {
     addRecords(getAnnouncements(), 'Event announcement', 'tabAnnouncementsBtn',
       item => item.title || item.guestName,
       item => [item.guestName, item.eventDate, item.eventTime, item.description].filter(Boolean).join(' · '));
-    addRecords(getSiteNotices(), 'Homepage notice', 'tabAnnouncementsBtn',
+    addRecords(getSiteNotices(), 'Homepage updates', 'tabAnnouncementsBtn',
       item => item.message,
       item => item.active ? 'Active homepage notice' : 'Inactive homepage notice');
   } else if (scopeTabId === 'tabStudentFormsBtn') {
@@ -340,12 +340,20 @@ function getActiveSiteNotice() {
 function renderSiteNotice() {
   const bar = $('#siteNoticeBar');
   const text = $('#siteNoticeText');
-  if (!bar || !text) return;
+  const duplicateText = $('#siteNoticeTextDuplicate');
+  const track = $('#siteNoticeTrack');
+  if (!bar || !text || !duplicateText || !track) return;
   const notice = getActiveSiteNotice();
   const message = notice?.active && notice.message ? String(notice.message).trim() : '';
   bar.hidden = !message;
-  bar.classList.toggle('is-ticker', message.length > 90);
   text.textContent = message;
+  duplicateText.textContent = message;
+  bar.classList.toggle('is-ticker', Boolean(message));
+  if (message) {
+    track.style.setProperty('--site-notice-duration', `${Math.max(12, track.scrollWidth / 2 / 40)}s`);
+  } else {
+    track.style.removeProperty('--site-notice-duration');
+  }
 }
 
 async function loadSiteNotices() {
@@ -370,13 +378,13 @@ function renderSiteNoticeAdminList() {
     parseAdminDate(b.created_at || b.updated_at) - parseAdminDate(a.created_at || a.updated_at)
   );
   if (!notices.length) {
-    list.innerHTML = '<p class="empty-state">No notices have been created yet.</p>';
+    list.innerHTML = '<p class="empty-state">No homepage updates have been created yet.</p>';
     return;
   }
   list.innerHTML = notices.map(notice => `
     <article class="site-notice-admin-item ${notice.active ? 'is-active' : ''}">
       <div class="site-notice-admin-copy">
-        <span class="site-notice-status">${notice.active ? 'Currently shown' : 'Past notice'}</span>
+        <span class="site-notice-status">${notice.active ? 'Currently shown' : 'Past update'}</span>
         <p>${escapeHtml(notice.message || '')}</p>
         <small>${formatDateDDMMYYYY(notice.created_at || notice.updated_at)}</small>
       </div>
@@ -539,7 +547,7 @@ $('#applicationAvailabilityForm')?.addEventListener('submit', async event => {
 
 window.editSiteNotice = function (id) {
   if (!adminAuthorized) {
-    showToast('Only an authorized admin can manage site notices.', 'warning');
+    showToast('Only an authorized admin can manage homepage updates.', 'warning');
     return;
   }
   const notice = getSiteNotices().find(item => String(item.id) === String(id));
@@ -548,16 +556,16 @@ window.editSiteNotice = function (id) {
   $('#siteNoticeMessage').value = notice.message || '';
   $('#siteNoticeActive').checked = Boolean(notice.active);
   $('#siteNoticeForm').hidden = false;
-  $('#siteNoticeSubmitBtn').textContent = 'Update notice';
+  $('#siteNoticeSubmitBtn').textContent = 'Update message';
   $('#siteNoticeMessage').focus();
 };
 
 window.deleteSiteNotice = async function (id) {
   if (!adminAuthorized) {
-    showToast('Only an authorized admin can manage site notices.', 'warning');
+    showToast('Only an authorized admin can manage homepage updates.', 'warning');
     return;
   }
-  if (!confirm('Delete this notice from the notice history?')) return;
+  if (!confirm('Delete this update from the homepage update history?')) return;
   try {
     if (supabaseEnabled) {
       await supabaseRequest(`site_notices?id=eq.${id}`, { method: 'DELETE' });
@@ -568,10 +576,10 @@ window.deleteSiteNotice = async function (id) {
       renderSiteNotice();
       renderSiteNoticeAdminList();
     }
-    showToast('Notice deleted.', 'success');
+    showToast('Homepage update deleted.', 'success');
   } catch (error) {
     console.error(error);
-    showToast(`Unable to delete the notice: ${error.message || 'Check your Supabase policies.'}`, 'error');
+    showToast(`Unable to delete the update: ${error.message || 'Check your Supabase policies.'}`, 'error');
   }
 };
 
@@ -968,7 +976,7 @@ async function loadSupabaseData() {
       ['finance records', financesResult],
       ['scheduled interviews', schedulesResult],
       ['announcements', announcementsResult],
-      ['site notice', siteNoticeResult]
+      ['homepage updates', siteNoticeResult]
     ];
 
     sources.forEach(([source, result]) => {
@@ -1902,8 +1910,8 @@ function render() {
     ['Candidate applications', renderApplications],
     ['Live announcements', renderAnnouncements],
     ['Event announcement history', renderAnnouncementAdminList],
-    ['Homepage notice', renderSiteNotice],
-    ['Homepage notice history', renderSiteNoticeAdminList]
+    ['Homepage updates', renderSiteNotice],
+    ['Homepage update history', renderSiteNoticeAdminList]
   ];
   sections.forEach(([label, renderSection]) => {
     try {
@@ -2494,7 +2502,7 @@ $('#announcementForm')?.addEventListener('submit', async (e) => {
 $('#siteNoticeForm')?.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!adminAuthorized) {
-    showToast('Only an authorized admin can manage the site notice.', 'warning');
+    showToast('Only an authorized admin can manage homepage updates.', 'warning');
     return;
   }
 
@@ -2505,7 +2513,7 @@ $('#siteNoticeForm')?.addEventListener('submit', async (event) => {
     updated_at: new Date().toISOString()
   };
   if (notice.active && !notice.message) {
-    showToast('Enter a message before publishing the site notice.', 'warning');
+    showToast('Enter a message before publishing the homepage update.', 'warning');
     return;
   }
 
@@ -2544,23 +2552,23 @@ $('#siteNoticeForm')?.addEventListener('submit', async (event) => {
     $('#siteNoticeForm').reset();
     $('#siteNoticeRecordId').value = '';
     $('#siteNoticeForm').hidden = true;
-    $('#siteNoticeSubmitBtn').textContent = 'Save notice';
-    showToast('Site notice saved.', 'success');
+    $('#siteNoticeSubmitBtn').textContent = 'Save update';
+    showToast('Homepage update saved.', 'success');
   } catch (error) {
     console.error(error);
-    showToast(`Unable to save the site notice: ${error.message || 'Check your Supabase policies.'}`, 'error');
+    showToast(`Unable to save the homepage update: ${error.message || 'Check your Supabase policies.'}`, 'error');
   }
 });
 
 $('#newSiteNoticeBtn')?.addEventListener('click', () => {
   if (!adminAuthorized) {
-    showToast('Only an authorized admin can manage site notices.', 'warning');
+    showToast('Only an authorized admin can manage homepage updates.', 'warning');
     return;
   }
   $('#siteNoticeForm').reset();
   $('#siteNoticeRecordId').value = '';
   $('#siteNoticeActive').checked = true;
-  $('#siteNoticeSubmitBtn').textContent = 'Save notice';
+  $('#siteNoticeSubmitBtn').textContent = 'Save update';
   $('#siteNoticeForm').hidden = false;
   $('#siteNoticeMessage').focus();
 });

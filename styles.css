@@ -65,8 +65,8 @@ body {
 .site-notice-bar {
   display: flex;
   align-items: center;
-  gap: 14px;
-  min-height: 38px;
+  gap: 16px;
+  min-height: 44px;
   padding: 8px max(20px, calc((100vw - 1180px) / 2));
   overflow: hidden;
   background: var(--lime);
@@ -81,9 +81,12 @@ body {
 
 .site-notice-label {
   flex: 0 0 auto;
-  font: 600 9px "DM Mono", monospace;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 9px "DM Mono", monospace;
+  letter-spacing: .06em;
 }
 
 .site-notice-viewport {
@@ -91,21 +94,49 @@ body {
   overflow: hidden;
 }
 
-.site-notice-bar.is-ticker .site-notice-viewport > span {
-  display: inline-block;
-  min-width: max-content;
-  animation: site-notice-scroll 24s linear infinite;
+.site-notice-track {
+  display: inline-flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.site-notice-track > span {
+  flex: 0 0 auto;
+  padding-right: 48px;
+  white-space: nowrap;
+}
+
+.site-notice-bar.is-ticker .site-notice-track {
+  animation: site-notice-scroll var(--site-notice-duration, 18s) linear infinite;
+}
+
+.site-notice-bar:hover .site-notice-track {
+  animation-play-state: paused;
 }
 
 @keyframes site-notice-scroll {
-  from { transform: translateX(100vw); }
-  to { transform: translateX(-100%); }
+  to { transform: translateX(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-notice-bar.is-ticker .site-notice-viewport > span {
+  .site-notice-bar.is-ticker .site-notice-track {
+    display: block;
+    width: auto;
     animation: none;
-    min-width: 0;
+    transform: none;
+  }
+
+  .site-notice-bar.is-ticker .site-notice-track > span:first-child {
+    padding-right: 0;
+    white-space: normal;
+  }
+
+  .site-notice-bar.is-ticker .site-notice-track > span:last-child {
+    display: none;
+  }
+
+  .site-notice-bar.is-ticker .site-notice-viewport {
+    overflow: visible;
   }
 }
 
@@ -2852,9 +2883,15 @@ body.admin-route .toast-container {
   }
 
   .site-notice-bar {
-    padding-right: 16px;
-    padding-left: 16px;
+    gap: 10px;
+    padding-right: 12px;
+    padding-left: 12px;
     font-size: 11px;
+  }
+
+  .site-notice-label {
+    padding: 5px 7px;
+    font-size: 8px;
   }
 
   .announcement .dot {
@@ -3215,6 +3252,11 @@ body.admin-route .toast-container {
 :root[data-theme="dark"] .site-notice-bar {
   background: #3c4b2e;
   color: #f0f4e8;
+}
+
+:root[data-theme="dark"] .site-notice-label {
+  background: #edf1ec;
+  color: #18221f;
 }
 
 :root[data-theme="dark"] .announcement-notification {
