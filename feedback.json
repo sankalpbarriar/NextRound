@@ -444,7 +444,7 @@
     "panel": "Ayush"
   },
   {
-    "name": "Keshav",
+    "name": "Keshav Bhaiya",
     "meta": "Mock Interview · Java, OOP & SQL",
     "lead": "A smooth, supportive interview with detailed explanations and valuable insights.",
     "body": "Today, I had my interview with Sankalp Bhaiya from the NextRound team, and it was a really great experience. The interview started with my self-introduction, followed by questions on Java fundamentals, OOP concepts, and SQL queries. The interviewer was very supportive, friendly, and approachable. At the end, he also provided detailed explanations and valuable insights, which made the experience even more enriching. Overall, it was a smooth, interactive, and insightful interview. A big thanks to Sankalp Bhaiya and the entire NextRound team for such a wonderful experience!",
@@ -490,5 +490,149 @@
       "Communication & Confidence"
     ],
     "panel": "Avinash"
+  },
+  {
+    "name": "Gaurav Chauhan",
+    "meta": "Mock Interview · DSA & Java Fundamentals",
+    "lead": "A supportive first mock interview that clearly identified my weak areas and improvement roadmap.",
+    "body": "Today I attended my very first mock interview on NextRound, conducted by Avinash bhaiya. Since it was my first interview, I was a bit nervous at the beginning, but he was very supportive and interactive, which made me feel comfortable right away. The interview started with my introduction, followed by a DSA question and then we discussed important concepts of Java fundamentals and core subjects. At the end, he shared very important feedback that clearly helped me understand my weak areas and the exact topics I need to improve. Overall, it was a great and meaningful experience. Thank you so much, Avinash bhaiya, for your patience, encouragement, and valuable guidance!",
+    "tags": [
+      "First Mock Experience",
+      "DSA & Java",
+      "Clear Improvement Roadmap"
+    ],
+    "panel": "Avinash"
+  },
+  {
+    "name": "Shivam Pandre",
+    "meta": "Mock Interview · Projects, OOPs & DSA",
+    "lead": "In-depth project and OOP discussions gave me a clear roadmap for technical interview preparation.",
+    "body": "My mock interview was scheduled with Ayush Gupta, and it turned out to be a really insightful and valuable experience. The interview started with my introduction, followed by an in-depth discussion about both of my projects. He explored the technical aspects of my projects and explained the types of questions that interviewers might ask about them. After that, he moved on to OOPs concepts. Initially, I was able to answer the questions confidently. However, as the discussion progressed, he started twisting the same questions by introducing different conditions and scenarios to challenge my understanding. This was particularly helpful because it made me realise how interviewers test not just theoretical knowledge but also conceptual clarity and the ability to think logically under pressure. He also suggested several important Computer Science fundamental topics that I should prepare for interviews. Along with that, he gave me a DSA problem to solve and recommended some improvements to the presentation and structure of my resume. One of the most valuable parts of the experience was the feedback session. Ayush Bhaiya provided honest and constructive feedback, highlighting my strengths, identifying my weak areas, and explaining exactly where I need to improve. By the end of the mock interview, I had much better clarity about my preparation, the areas I need to focus on, and how I should approach technical interviews. Lastly, he gave me an opportunity to ask questions. We discussed things beyond just interview preparation, which made the overall interaction even more engaging and valuable. Overall, it was a really insightful experience. I walked away with better clarity, practical guidance, and a much clearer roadmap for my interview preparation. A big thanks to Ayush Bhaiya for his time, guidance, and honest feedback!",
+    "tags": [
+      "Projects & OOPs",
+      "DSA Problem Solving",
+      "Resume & Interview Feedback"
+    ],
+    "panel": "Ayush"
+  },
+  {
+    "name": "Akshat Tahalani",
+    "meta": "Second Mock Interview · Revision & HR Feedback",
+    "lead": "A productive revision interview that strengthened my self-introduction and identified weaker areas.",
+    "body": "My second mock interview with Avinash Jha was a positive and productive experience. The first mock interview was quite detailed and informative, lasting over two hours and providing me with valuable insights into my technical knowledge and areas of improvement. The second mock interview served as a revision and practice session for the first one. It helped me refine my self-introduction, refresh my understanding of the projects mentioned in my resume, and identify the weaker areas that require further preparation. One suggestion I would make is to incorporate a few HR-related questions into the technical mock interview. Although technical and HR mock interviews are provided as separate options on the platform, including a few HR questions alongside the technical assessment would make the experience more comprehensive and closely resemble an actual interview. Overall, it was a good learning experience that helped me improve my interview preparedness and better understand the areas I need to focus on.",
+    "tags": [
+      "Revision Session",
+      "Project & Introduction Practice",
+      "Interview Feedback"
+    ],
+    "panel": "Avinash"
+  },
+  {
+    "name": "Dhiraj kumar gupta",
+    "meta": "Mock Interview · Communication & Core Fundamentals",
+    "lead": "A valuable session that clarified the communication and technical fundamentals I need to improve.",
+    "body": "I would like to share my feedback regarding the interview session conducted by Avinash Jha through the NextRound platform. The session was genuinely helpful and insightful. Avinash was very supportive, and the interview gave me a clear understanding of the areas where I need to improve and put in more effort. I realized that I need to work more on my communication skills, pronunciation, and the ability to clearly explain concepts, even when I know the answer. I also need to strengthen my core fundamentals and improve the way I structure and present my answers during interviews. Overall, it was a really valuable experience that helped me identify my weaknesses and understand where I need to focus to become more confident and interview-ready. I am truly grateful to Avinash and the NextRound platform for providing such a helpful opportunity to learn, improve, and grow.",
+    "tags": [
+      "Communication Skills",
+      "Core Fundamentals",
+      "Answer Presentation"
+    ],
+    "panel": "Avinash"
+  },
+  {
+    "name": "Mukul Namdev",
+    "meta": "Mock Interview · Python, DSA & Core CS",
+    "lead": "An interactive interview that exposed my weak areas and gave me practical improvement suggestions.",
+    "body": "I recently attended a mock interview on NextRound, conducted by Sankalp Barriar. We had a detailed discussion about my projects, scenario-based questions, followed by questions on Core Python, DSA, SQL, pattern printing, OOPs concepts, and DBMS. It was a really good experience. The interview helped me identify my weak areas and understand what I need to work on before facing actual interviews. I also received some useful feedback and suggestions for improvement. Overall, it was a very interactive and professional session. Thank you, NextRound, for the guidance and support!",
+    "tags": [
+      "Projects & Scenarios",
+      "Python & DSA",
+      "OOPs & DBMS"
+    ],
+    "panel": "Sankalp"
+  },
+  {
+    "name": "Aaryan Singh",
+    "meta": "Personal Guidance · Resume & Interview Preparation",
+    "lead": "Personalized guidance improved my resume, preparation strategy, and interview mindset.",
+    "body": "I had a very insightful personal guidance session with Avinash Jha through NextRound. The session was extremely helpful in understanding how to improve my resume, structure it professionally, highlight the right skills and projects, and prepare effectively for upcoming interviews. He also provided valuable guidance on interview preparation strategies, important topics to focus on, and how to approach interviews with the right mindset and confidence. What I appreciated most was the practical advice and personalized suggestions based on my current preparation level and career goals. NextRound is doing a great job of helping students get the right mentorship and direction from experienced seniors. I would highly recommend it to students who are looking for genuine career guidance and interview preparation support. Thank you, Avinash Bhaiya, for your time, guidance, and valuable insights!",
+    "tags": [
+      "Resume Guidance",
+      "Interview Strategy",
+      "Career Direction"
+    ],
+    "panel": "Avinash"
+  },
+  {
+    "name": "Aaditya bhatt",
+    "meta": "Mock Interview · Core Java, DSA & Cybersecurity",
+    "lead": "A realistic interview with guided problem-solving and actionable resume feedback.",
+    "body": "Yesterday, I had my mock interview with Sankalp Bhaiya, and it was a really good experience. I have my interview coming up, and I wanted to put myself in an interview-like environment, get comfortable handling pressure, and identify the areas I need to improve. The interview covered Core Java, DSA, OOPs, and some other topics like cybersecurity and LLMs. It helped me realise that although I know different topics, I need to strengthen my Core Java fundamentals. He also asked DSA questions, introduced additional constraints to test my understanding, and guided me whenever I got stuck. What I really liked was that he didn't just ask questions like a typical mock interview but also helped me think through them and arrive at answers myself instead of directly giving them away. The feedback afterward was equally helpful, especially regarding my resume, its formatting, and the areas I need to focus on. Overall, I got exactly what I was looking for: a realistic interview experience, a better understanding of my weak points, and clear direction on what I need to improve. Definitely a worthwhile experience. Thanks, Sankalp Bhaiya!",
+    "tags": [
+      "Core Java",
+      "DSA & OOPs",
+      "Resume Feedback"
+    ],
+    "panel": "Sankalp"
+  },
+  {
+    "name": "Sameer mishra",
+    "meta": "Mock Interview · Technical Subjects & Problem Solving",
+    "lead": "Constructive feedback identified my strengths and made my interview preparation more effective.",
+    "body": "I recently got the opportunity to attend a mock interview through NextRound with Sankalp Bhaiya. The session covered various aspects of technical interview preparation, including discussions around my projects, Core Java, OOPs, DSA, SQL, DBMS, and problem-solving questions. He also asked scenario-based questions that helped me think beyond theoretical concepts and understand their practical applications. The best part of the session was the constructive feedback and suggestions I received. It gave me a better understanding of my strengths, areas where I need improvement, and how I can make my interview preparation more effective. It was a great experience and a valuable opportunity to learn from someone with experience. Thanks to Sankalp Bhaiya for his time and guidance, and to NextRound for creating such a helpful platform for students!",
+    "tags": [
+      "Core Java & DSA",
+      "SQL & DBMS",
+      "Constructive Feedback"
+    ],
+    "panel": "Sankalp"
+  },
+  {
+    "name": "Vedant wagadre",
+    "meta": "Professional Mock Interview · Technical Depth",
+    "lead": "A detailed technical interview boosted my confidence and prepared me for a real company round.",
+    "body": "Yesterday, I had my interview with Avinash Jha Bhaiya. It was quite a detailed interview, not just a casual one. It felt like a proper professional interview, where he went into depth with almost every answer and asked follow-up questions about why and how things worked. The idea was to understand whether I actually knew the concepts or had just memorized the answers. Also, I had my Capgemini interview today. Since yesterday's interview with Avinash Bhaiya had boosted my confidence, I was able to maintain that confidence during today's interview as well.",
+    "tags": [
+      "Professional Interview",
+      "Conceptual Depth",
+      "Confidence Building"
+    ],
+    "panel": "Avinash"
+  },
+  {
+    "name": "Sourabh Patel",
+    "meta": "8th Mock Interview · Java, SQL & Generative AI",
+    "lead": "Eight mock interviews significantly strengthened my technical range, confidence, and communication.",
+    "body": "Yesterday, I attended my 8th mock interview on NextRound, conducted by Avinash Bhaiya. In this interview, I was asked questions on Core Java, followed by an OOP-based problem where I had to design a Vehicle Rental Management System. We also covered SQL queries, DBMS concepts, and some Generative AI questions based on my resume, including LLMs and Machine Learning. It was a great learning experience. Throughout these 8 mock interviews, I have covered almost every type of question that I might face in a real interview, from technical concepts and problem-solving to project discussions and unexpected questions. The biggest improvement I have noticed is in my confidence and communication skills. Earlier, I used to feel nervous about facing interviewers, but now I feel much more comfortable expressing my thoughts, interacting with interviewers, and handling unexpected questions. Most importantly, I am no longer afraid of facing real interviews. These sessions have helped me improve not just technically but also mentally. A big thank you to Avinash Bhaiya and the entire NextRound team for providing such a supportive platform and helping me grow with every interview. It's been a great learning journey, and I'm looking forward to applying everything I've learned in my upcoming interviews!",
+    "tags": [
+      "Java & OOP",
+      "SQL & DBMS",
+      "AI Concepts & Confidence"
+    ],
+    "panel": "Avinash"
+  },
+  {
+    "name": "Mukul Namdev",
+    "meta": "Mock Interview · DSA, Python & HR",
+    "lead": "A supportive, interactive interview clearly identified what I need to improve.",
+    "body": "Had a great mock interview experience with NextRound conducted by Avinash Jha. The interview covered DSA, Core Python, SQL joins, OOPs, DBMS, and HR questions and project-related questions. It was a valuable learning experience that helped me identify what I need to improve. The session was highly interactive, supportive, and professional. A big thanks to Avinash Bhaiya and the NextRound team for their guidance and constructive feedback.",
+    "tags": [
+      "DSA & Python",
+      "SQL & DBMS",
+      "HR & Project Discussion"
+    ],
+    "panel": "Avinash"
+  },
+  {
+    "name": "Ashwin Chouhan",
+    "meta": "Three Mock Interviews · Placement Preparation",
+    "lead": "Three comprehensive interviews strengthened my confidence and preparation for Deloitte and Capgemini.",
+    "body": "I recently got the opportunity to attend three mock interviews through NextRound with Sankalp Bhaiya and Avinash Bhaiya, and it was a really great learning experience. The interviews covered almost everything, including my projects, Core Java, OOPs, DSA, DBMS, SQL, OS, and problem-solving questions. I was also asked several scenario-based questions related to my projects, which helped me understand how to handle real interview situations. The feedback and suggestions I received after each session helped me identify my weak areas and improve my confidence. These mock interviews were really helpful and played an important role in my preparation for my recent Deloitte and Capgemini interviews. A big thanks to Avinash Bhaiya and Sankalp Bhaiya for their time and guidance, and to NextRound for providing such a helpful platform for students!",
+    "tags": [
+      "Comprehensive Technical Prep",
+      "Scenario-Based Questions",
+      "Confidence & Placement Prep"
+    ],
+    "panel": "Sankalp & Avinash"
   }
 ]
